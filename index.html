@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GSC | Master Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">GSC<span>.</span></a>
+      <div class="header-right">
+        <span>MASTER ADMINISTRATION</span>
+        <button id="logoutBtn" class="btn outline hidden">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- LOGIN -->
+      <section id="loginPanel" class="login-card">
+        <p class="eyebrow">GLOBAL SCHOLARS CHAMPIONSHIP</p>
+        <h1>Master Admin</h1>
+        <p class="muted">Administrator sign-in</p>
+
+        <form id="loginForm">
+          <label for="email">Admin Email</label>
+          <input
+            id="email"
+            type="email"
+            required
+            placeholder="Enter admin email"
+          />
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            required
+            placeholder="Enter password"
+          />
+
+          <button class="btn gold full" id="loginBtn" type="submit">
+            Sign In
+          </button>
+        </form>
+
+        <p id="loginMessage" class="message"></p>
+      </section>
+
+      <!-- MASTER DASHBOARD -->
+      <section id="dashboard" class="hidden">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow">GLOBAL SCHOLARS CHAMPIONSHIP</p>
+            <h1>Master Admin Dashboard</h1>
+            <p class="muted">Manage all GSC registrations from one place.</p>
+          </div>
+          <div id="adminEmail" class="admin-email"></div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="manager-nav">
+          <button id="institutionTab" class="nav-btn active">
+            🏛 Institution Manager
+          </button>
+          <button id="studentTab" class="nav-btn">🎓 Student Manager</button>
+        </nav>
+
+        <!-- INSTITUTION MANAGER -->
+        <section id="institutionSection" class="manager-section">
+          <div class="stats">
+            <div class="stat-card">
+              <span>Total Institutions</span>
+              <strong id="totalCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Displayed Records</span>
+              <strong id="displayCount">0</strong>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="toolbar">
+              <div>
+                <h2>Registered Institutions</h2>
+                <p class="muted">Institutional registration database</p>
+              </div>
+              <button id="refreshBtn" class="btn outline">Refresh</button>
+            </div>
+
+            <div class="export-toolbar">
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search institutions..."
+              />
+              <div class="export-buttons">
+                <button id="excelBtn" class="btn gold">Excel</button>
+                <button id="csvBtn" class="btn dark">CSV</button>
+                <button id="jsonBtn" class="btn outline">JSON</button>
+                <button id="pdfBtn" class="btn outline">PDF</button>
+              </div>
+            </div>
+
+            <p id="statusMessage" class="message"></p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Official Name</th>
+                    <th>Institution Name</th>
+                    <th>Designation</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Type</th>
+                    <th>Registration Date</th>
+                  </tr>
+                </thead>
+                <tbody id="institutionTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- STUDENT MANAGER -->
+        <section id="studentSection" class="manager-section hidden">
+          <div class="stats">
+            <div class="stat-card">
+              <span>Total Students</span>
+              <strong id="studentTotal">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Pending</span>
+              <strong id="studentPending">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Approved</span>
+              <strong id="studentApproved">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Rejected</span>
+              <strong id="studentRejected">0</strong>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="toolbar">
+              <div>
+                <h2>Registered Students</h2>
+                <p class="muted">Student registration database</p>
+              </div>
+              <button id="studentRefreshBtn" class="btn outline">
+                Refresh
+              </button>
+            </div>
+
+            <div class="export-toolbar">
+              <input
+                id="studentSearch"
+                type="search"
+                placeholder="Search students, school, email..."
+              />
+
+              <select id="studentStatusFilter">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+
+              <div class="export-buttons">
+                <button id="studentExcelBtn" class="btn gold">Excel</button>
+                <button id="studentCsvBtn" class="btn dark">CSV</button>
+                <button id="studentJsonBtn" class="btn outline">JSON</button>
+                <button id="studentPdfBtn" class="btn outline">PDF</button>
+              </div>
+            </div>
+
+            <p id="studentStatusMessage" class="message"></p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Full Name</th>
+                    <th>School</th>
+                    <th>Grade</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Registration Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="studentTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <footer>GLOBAL SCHOLARS CHAMPIONSHIP © 2026</footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
